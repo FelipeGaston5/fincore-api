@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/instrument-sans";
+
+/*
+ * FinCore design tokens
+ * canvas   #F2F3F7  fundo frio, levemente azulado
+ * surface  #FFFFFF  superfícies de leitura
+ * ink      #1A1D2B  texto principal
+ * plum     #3E2463  marca, navegação, ações primárias
+ * income   #13805A  entradas
+ * expense  #C23A4E  saídas
+ * gold     #E2A93B  alertas de orçamento e destaque da marca
+ */
+@theme {
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #f2f3f7;
+  --color-surface: #ffffff;
+  --color-ink: #1a1d2b;
+  --color-muted: #5f6478;
+  --color-faint: #8f93a3;
+  --color-line: #e2e4ec;
+  --color-line-strong: #cfd2de;
+
+  --color-plum-50: #f5f1fa;
+  --color-plum-100: #ebe3f5;
+  --color-plum-200: #d4c3ea;
+  --color-plum-500: #6b45a0;
+  --color-plum-700: #4b2c78;
+  --color-plum-800: #3e2463;
+  --color-plum-900: #2a1745;
+
+  --color-income: #13805a;
+  --color-income-soft: #e3f4ec;
+  --color-expense: #c23a4e;
+  --color-expense-soft: #fbe8eb;
+  --color-expense-chart: #e58a99; /* validado p/ daltonismo contra income */
+  --color-gold: #e2a93b;
+  --color-gold-soft: #fcf2dc;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+
+  --shadow-panel: 0 1px 0 rgb(26 29 43 / 0.04), 0 8px 24px -12px rgb(42 23 69 / 0.18);
+
+  --animate-draw: draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+  :focus-visible { outline: 2px solid var(--color-plum-500); outline-offset: 2px; }
+  .num { font-variant-numeric: tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
